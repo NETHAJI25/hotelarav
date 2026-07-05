@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LE RÊVE — Fine Dining Restaurant</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #0a0a0f; color: #fff; overflow-x: hidden; }
+
+    /* ====== SCROLLBAR ====== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0a0a0f; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, .3); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(212, 175, 55, .5); }
+
+    /* ====== UTILITY ====== */
+    .gold-text { color: #d4af37; }
+    .section-padding { padding: 100px 40px; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .section-title {
+      text-align: center; margin-bottom: 60px;
+    }
+    .section-title .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px; color: #d4af37; letter-spacing: 4px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .section-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px; font-weight: 700; color: #fff;
+    }
+    .section-title p {
+      color: rgba(255,255,255,.5); font-size: 16px;
+      margin-top: 15px; max-width: 500px; margin-left: auto; margin-right: auto;
+      line-height: 1.8;
+    }
+    .divider {
+      width: 60px; height: 2px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      margin: 15px auto;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes shimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+
+    /* ====== LOGIN PAGE ====== */
+    #loginPage {
+      min-height: 100vh;
+      background: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1920&q=80') center/cover no-repeat fixed;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    #loginPage::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,15,.92) 0%, rgba(10,10,15,.7) 50%, rgba(10,10,15,.92) 100%);
+    }
+    .login-container {
+      position: relative; z-index: 1;
+      background: rgba(255,255,255,.03);
+      backdrop-filter: blur(40px);
+      border: 1px solid rgba(212,175,55,.15);
+      border-radius: 24px;
+      padding: 55px 45px;
+      width: 420px;
+      max-width: 90vw;
+      box-shadow: 0 30px 80px rgba(0,0,0,.6);
+    }
+    .login-container .logo {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 38px; font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #f5d76e, #d4af37);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shimmer 3s linear infinite;
+      letter-spacing: 2px;
+    }
+    .login-container .logo-sub {
+      text-align: center; color: rgba(255,255,255,.4);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; letter-spacing: 6px;
+      text-transform: uppercase; margin-bottom: 35px;
+    }
+    .login-container label {
+      color: rgba(255,255,255,.6); font-size: 12px;
+      font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; display: block; margin-bottom: 6px;
+    }
+    .login-container input {
+      width: 100%; padding: 14px 18px; margin-bottom: 22px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 12px; color: #fff; font-size: 15px;
+      transition: all .3s; outline: none;
+    }
+    .login-container input:focus {
+      border-color: #d4af37; box-shadow: 0 0 30px rgba(212,175,55,.1);
+    }
+    .login-container button {
+      width: 100%; padding: 16px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      border: none; border-radius: 12px;
+      font-size: 14px; font-weight: 700; color: #0a0a0f;
+      cursor: pointer; transition: all .3s;
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+    .login-container button:hover {
+      transform: translateY(-2px); box-shadow: 0 15px 40px rgba(212,175,55,.2);
+    }
+    .login-container .error {
+      color: #e74c3c; font-size: 13px; margin-top: -14px; margin-bottom: 16px; display: none;
+      text-align: center;
+    }
+    .cred-hint {
+      margin-top: 25px; padding: 14px 20px;
+      background: rgba(255,255,255,.04);
+      border: 1px dashed rgba(212,175,55,.2);
+      border-radius: 12px; text-align: center;
+    }
+    .cred-hint p {
+      color: rgba(255,255,255,.35); font-size: 11px;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px;
+    }
+    .cred-hint span {
+      color: #d4af37; font-family: 'Courier New', monospace;
+      font-size: 14px; letter-spacing: 1px;
+    }
+
+    /* ====== MAIN APP ====== */
+    #mainApp { display: none; }
+
+    /* ====== HEADER ====== */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      padding: 0 50px; height: 80px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(10,10,15,.85);
+      backdrop-filter: blur(30px);
+      border-bottom: 1px solid rgba(212,175,55,.08);
+      transition: all .3s;
+    }
+    header.scrolled { background: rgba(10,10,15,.95); }
+    header .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px; cursor: pointer;
+    }
+    header nav { display: flex; align-items: center; gap: 35px; }
+    header nav a {
+      color: rgba(255,255,255,.6); text-decoration: none;
+      font-size: 12px; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; transition: color .3s;
+      cursor: pointer; position: relative;
+    }
+    header nav a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0;
+      width: 0; height: 2px; background: #d4af37;
+      transition: width .3s;
+    }
+    header nav a:hover::after, header nav a.active::after { width: 100%; }
+    header nav a:hover, header nav a.active { color: #d4af37; }
+
+    header .user-section {
+      display: flex; align-items: center; gap: 15px;
+    }
+    header .user-section .greeting {
+      color: rgba(255,255,255,.5); font-size: 13px;
+    }
+    header .user-section .greeting strong { color: #fff; }
+    header .user-section .avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; color: #0a0a0f; font-size: 15px;
+      cursor: pointer;
+    }
+    .logout-btn {
+      background: transparent; border: 1px solid rgba(255,255,255,.1);
+      color: rgba(255,255,255,.5); padding: 7px 18px;
+      border-radius: 6px; cursor: pointer; font-size: 11px;
+      font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+      transition: all .3s;
+    }
+    .logout-btn:hover { border-color: #e74c3c; color: #e74c3c; }
+
+    /* ====== HERO ====== */
+    .hero {
+      margin-top: 80px; min-height: calc(100vh - 80px);
+      background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80') center/cover no-repeat fixed;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 20px;
+      position: relative;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(10,10,15,.85) 0%, rgba(10,10,15,.4) 50%, rgba(10,10,15,.85) 100%);
+    }
+    .hero-content { position: relative; z-index: 1; animation: fadeUp 1.2s ease; }
+    .hero-content .hero-tag {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; color: #d4af37; letter-spacing: 6px;
+      text-transform: uppercase; margin-bottom: 20px;
+    }
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 80px; font-weight: 900; color: #fff;
+      margin-bottom: 10px; line-height: 1.1;
+    }
+    .hero-content h1 .gold-text {
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-content .hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 20px;
+      color: rgba(255,255,255,.6); margin-bottom: 35px;
+    }
+    .hero-btns { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+    .hero-btns .btn-primary {
+      display: inline-block; padding: 16px 45px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      border-radius: 50px; color: #0a0a0f;
+      font-weight: 700; font-size: 13px; text-decoration: none;
+      text-transform: uppercase; letter-spacing: 2px;
+      transition: all .3s; cursor: pointer; border: none;
+    }
+    .hero-btns .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 15px 50px rgba(212,175,55,.25); }
+    .hero-btns .btn-secondary {
+      display: inline-block; padding: 16px 45px;
+      background: transparent; border: 1px solid rgba(255,255,255,.2);
+      border-radius: 50px; color: #fff;
+      font-weight: 600; font-size: 13px; text-decoration: none;
+      text-transform: uppercase; letter-spacing: 2px;
+      transition: all .3s; cursor: pointer;
+    }
+    .hero-btns .btn-secondary:hover { border-color: #d4af37; color: #d4af37; }
+    .hero-scroll {
+      position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+      color: rgba(255,255,255,.3); font-size: 11px; letter-spacing: 2px;
+      text-transform: uppercase; animation: bounce 2s infinite;
+      cursor: pointer;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ====== ABOUT ====== */
+    #about {
+      background: #0a0a0f; padding: 120px 40px;
+    }
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; max-width: 1200px; margin: 0 auto;
+    }
+    .about-image {
+      position: relative; border-radius: 20px; overflow: hidden;
+    }
+    .about-image img {
+      width: 100%; height: 500px; object-fit: cover;
+      border-radius: 20px; transition: transform .6s;
+    }
+    .about-image:hover img { transform: scale(1.03); }
+    .about-image::after {
+      content: ''; position: absolute; inset: 0;
+      border-radius: 20px;
+      background: linear-gradient(to top, rgba(10,10,15,.3), transparent);
+    }
+    .about-image .exp-badge {
+      position: absolute; bottom: 20px; left: 20px; z-index: 1;
+      background: rgba(10,10,15,.8); backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,.2);
+      padding: 20px 25px; border-radius: 12px;
+    }
+    .about-image .exp-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 700; color: #d4af37;
+    }
+    .about-image .exp-badge .lbl {
+      color: rgba(255,255,255,.6); font-size: 13px;
+    }
+    .about-text .subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px; color: #d4af37; letter-spacing: 4px;
+      text-transform: uppercase; margin-bottom: 10px;
+    }
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px; font-weight: 700; color: #fff; margin-bottom: 20px;
+    }
+    .about-text p {
+      color: rgba(255,255,255,.55); font-size: 16px;
+      line-height: 1.9; margin-bottom: 15px;
+    }
+    .about-signature {
+      margin-top: 25px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px; font-style: italic; color: #d4af37;
+    }
+
+    /* ====== MENU ====== */
+    #menuPage {
+      background: linear-gradient(135deg, #0a0a0f 0%, #12121a 100%);
+    }
+    #menuSection { padding: 120px 40px 100px; }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 30px; max-width: 1200px; margin: 0 auto;
+    }
+    .menu-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 20px; overflow: hidden;
+      transition: all .5s; cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(212,175,55,.15);
+      box-shadow: 0 30px 60px rgba(0,0,0,.4);
+    }
+    .menu-card .card-img {
+      width: 100%; height: 200px; object-fit: cover;
+      transition: transform .6s;
+    }
+    .menu-card:hover .card-img { transform: scale(1.05); }
+    .menu-card .card-body { padding: 25px; position: relative; }
+    .menu-card .card-badge {
+      position: absolute; top: -12px; right: 20px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      color: #0a0a0f; padding: 4px 14px; border-radius: 50px;
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .menu-card .card-body h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; color: #fff; margin-bottom: 6px;
+    }
+    .menu-card .card-body .desc {
+      color: rgba(255,255,255,.4); font-size: 13px; line-height: 1.7; margin-bottom: 18px;
+    }
+    .menu-card .card-footer {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .menu-card .card-footer .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: #d4af37;
+    }
+    .menu-card .card-footer .add-btn {
+      padding: 10px 24px; border-radius: 50px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      border: none; color: #0a0a0f; font-weight: 700;
+      font-size: 12px; cursor: pointer;
+      transition: all .3s; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .menu-card .card-footer .add-btn:hover { transform: scale(1.05); box-shadow: 0 5px 25px rgba(212,175,55,.2); }
+
+    /* ====== GALLERY ====== */
+    #gallery {
+      background: #0a0a0f; padding: 100px 40px;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px; max-width: 1200px; margin: 0 auto;
+    }
+    .gallery-grid .g-item {
+      border-radius: 12px; overflow: hidden; position: relative;
+      cursor: pointer;
+    }
+    .gallery-grid .g-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+    .gallery-grid .g-item img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .6s; display: block;
+    }
+    .gallery-grid .g-item:hover img { transform: scale(1.05); }
+    .gallery-grid .g-item .overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,10,15,.6), transparent);
+      opacity: 0; transition: opacity .4s;
+    }
+    .gallery-grid .g-item:hover .overlay { opacity: 1; }
+
+    /* ====== TESTIMONIALS ====== */
+    #testimonials {
+      background: linear-gradient(135deg, #0f0f18, #0a0a0f);
+      padding: 100px 40px;
+    }
+    .testimonial-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 30px; max-width: 1100px; margin: 0 auto;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 20px; padding: 35px;
+      transition: all .3s;
+    }
+    .testimonial-card:hover { border-color: rgba(212,175,55,.15); transform: translateY(-5px); }
+    .testimonial-card .stars { color: #d4af37; font-size: 18px; margin-bottom: 15px; }
+    .testimonial-card .quote {
+      color: rgba(255,255,255,.6); font-size: 15px; line-height: 1.8;
+      font-style: italic; margin-bottom: 20px;
+    }
+    .testimonial-card .author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-card .author img {
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    }
+    .testimonial-card .author .name { color: #fff; font-weight: 600; font-size: 14px; }
+    .testimonial-card .author .title { color: rgba(255,255,255,.4); font-size: 12px; }
+
+    /* ====== CART ====== */
+    #cartPage {
+      background: linear-gradient(135deg, #0a0a0f 0%, #12121a 100%);
+    }
+    #cartSection { padding: 120px 40px 100px; }
+    .cart-container {
+      max-width: 800px; margin: 0 auto;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px; padding: 45px;
+      min-height: 200px;
+    }
+    .cart-empty {
+      text-align: center; padding: 70px 20px;
+    }
+    .cart-empty .cart-icon {
+      font-size: 72px; margin-bottom: 20px; opacity: .3;
+    }
+    .cart-empty p { color: rgba(255,255,255,.35); font-size: 16px; }
+
+    .cart-item {
+      display: flex; align-items: center; gap: 20px;
+      padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .cart-item:last-child { border-bottom: none; }
+    .cart-item img {
+      width: 70px; height: 70px; border-radius: 12px; object-fit: cover;
+    }
+    .cart-item-info { flex: 1; }
+    .cart-item-info h4 { color: #fff; font-size: 16px; font-weight: 600; }
+    .cart-item-info .cart-item-price { color: rgba(255,255,255,.4); font-size: 13px; margin-top: 3px; }
+    .cart-item-qty { display: flex; align-items: center; gap: 14px; }
+    .cart-item-qty button {
+      width: 36px; height: 36px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.12);
+      background: transparent; color: #fff; font-size: 16px;
+      cursor: pointer; transition: all .3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .cart-item-qty button:hover { border-color: #d4af37; color: #d4af37; }
+    .cart-item-qty span { color: #fff; font-size: 16px; font-weight: 600; min-width: 24px; text-align: center; }
+    .cart-item-total {
+      font-family: 'Playfair Display', serif;
+      color: #d4af37; font-size: 20px; font-weight: 700; min-width: 90px; text-align: right;
+    }
+    .cart-remove {
+      color: rgba(255,255,255,.15); cursor: pointer;
+      font-size: 18px; transition: color .3s; margin-left: 5px;
+    }
+    .cart-remove:hover { color: #e74c3c; }
+
+    .cart-summary {
+      margin-top: 30px; padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+    .cart-summary .row {
+      display: flex; justify-content: space-between; padding: 8px 0;
+      color: rgba(255,255,255,.5); font-size: 15px;
+    }
+    .cart-summary .row.total {
+      font-size: 26px; font-weight: 700;
+      color: #d4af37; padding-top: 18px;
+      border-top: 1px solid rgba(212,175,55,.2); margin-top: 10px;
+    }
+    .place-order-btn {
+      display: block; width: 100%; padding: 18px;
+      margin-top: 25px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      border: none; border-radius: 12px;
+      color: #0a0a0f; font-size: 14px; font-weight: 700;
+      cursor: pointer; transition: all .3s;
+      text-transform: uppercase; letter-spacing: 2px;
+    }
+    .place-order-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 40px rgba(212,175,55,.2); }
+
+    /* ====== ORDER ====== */
+    #orderPage {
+      background: linear-gradient(135deg, #0a0a0f 0%, #12121a 100%);
+    }
+    #orderSection { padding: 120px 40px 100px; }
+    .order-card {
+      max-width: 650px; margin: 0 auto 35px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 24px; padding: 45px;
+      animation: fadeUp .5s ease;
+    }
+    .order-card .invoice-header {
+      display: flex; justify-content: space-between; align-items: start;
+      margin-bottom: 30px; padding-bottom: 25px;
+      border-bottom: 2px solid rgba(212,175,55,.1);
+    }
+    .order-card .invoice-header .left h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: #fff;
+    }
+    .order-card .invoice-header .left .inv-num {
+      color: #d4af37; font-size: 14px; font-weight: 600; letter-spacing: 1px;
+    }
+    .order-card .invoice-header .right {
+      text-align: right;
+    }
+    .order-card .invoice-header .right .status {
+      display: inline-block; padding: 5px 16px;
+      background: rgba(46, 204, 113, .1);
+      border: 1px solid rgba(46, 204, 113, .2);
+      border-radius: 50px; color: #2ecc71;
+      font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px;
+    }
+    .order-card .invoice-header .right .date {
+      color: rgba(255,255,255,.4); font-size: 12px; margin-top: 8px;
+    }
+
+    .invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+    .invoice-table th {
+      text-align: left; padding: 10px 0; color: rgba(255,255,255,.4);
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .invoice-table td {
+      padding: 12px 0; color: rgba(255,255,255,.7); font-size: 14px;
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .invoice-table td:last-child, .invoice-table th:last-child { text-align: right; }
+    .invoice-table td:nth-child(2), .invoice-table th:nth-child(2) { text-align: center; }
+    .invoice-table td:first-child { color: #fff; font-weight: 500; }
+
+    .invoice-totals { padding-top: 15px; }
+    .invoice-totals .row {
+      display: flex; justify-content: space-between; padding: 6px 0;
+      color: rgba(255,255,255,.5); font-size: 14px;
+    }
+    .invoice-totals .row.grand {
+      font-size: 22px; font-weight: 700; color: #d4af37;
+      padding-top: 15px; margin-top: 10px;
+      border-top: 2px solid rgba(212,175,55,.15);
+    }
+
+    .order-actions { display: flex; gap: 15px; margin-top: 25px; }
+    .order-actions .btn-new-order {
+      flex: 1; padding: 16px;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      border: none; border-radius: 12px; color: #0a0a0f;
+      font-size: 13px; font-weight: 700; cursor: pointer;
+      text-transform: uppercase; letter-spacing: 2px; transition: all .3s;
+    }
+    .order-actions .btn-new-order:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(212,175,55,.2); }
+
+    /* ====== TOAST ====== */
+    .toast-container {
+      position: fixed; bottom: 30px; right: 30px; z-index: 9999;
+    }
+    .toast {
+      background: rgba(10,10,15,.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(212,175,55,.15);
+      padding: 16px 28px; border-radius: 12px;
+      color: #fff; font-size: 14px;
+      transform: translateY(100px); opacity: 0;
+      transition: all .4s; margin-top: 10px;
+      box-shadow: 0 10px 40px rgba(0,0,0,.3);
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ====== CONTACT ====== */
+    #contact {
+      background: #0a0a0f; padding: 100px 40px;
+      border-top: 1px solid rgba(255,255,255,.04);
+    }
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; max-width: 1000px; margin: 0 auto;
+    }
+    .contact-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; color: #fff; margin-bottom: 20px;
+    }
+    .contact-info p {
+      color: rgba(255,255,255,.5); line-height: 1.8; margin-bottom: 25px;
+    }
+    .contact-info .info-item {
+      display: flex; align-items: center; gap: 15px; margin-bottom: 15px;
+      color: rgba(255,255,255,.6); font-size: 14px;
+    }
+    .contact-info .info-item .icon {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(212,175,55,.1); border: 1px solid rgba(212,175,55,.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+
+    /* ====== FOOTER ====== */
+    footer {
+      background: #07070b; padding: 40px;
+      text-align: center; border-top: 1px solid rgba(255,255,255,.04);
+    }
+    footer .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px; font-weight: 900;
+      background: linear-gradient(135deg, #d4af37, #f5d76e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    footer p { color: rgba(255,255,255,.25); font-size: 13px; margin-top: 10px; }
+
+    /* ====== PAGES ====== */
+    .page { display: none; }
+    .page.active { display: block; }
+
+    /* ====== RESPONSIVE ====== */
+    @media (max-width: 768px) {
+      header { padding: 0 20px; }
+      header nav { gap: 15px; }
+      header nav a { font-size: 9px; letter-spacing: 1px; }
+      header .brand { font-size: 20px; }
+      header .user-section .greeting { display: none; }
+      .hero-content h1 { font-size: 40px; }
+      .hero-content .hero-tag { font-size: 12px; letter-spacing: 4px; }
+      .section-title h2 { font-size: 32px; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .about-image img { height: 300px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-grid .g-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .cart-container { padding: 25px; }
+      .cart-item img { width: 50px; height: 50px; }
+      .cart-item-total { min-width: auto; font-size: 16px; }
+      .order-card { padding: 25px; }
+      .order-card .invoice-header { flex-direction: column; gap: 10px; }
+      .order-card .invoice-header .right { text-align: left; }
+      .section-padding { padding: 60px 20px; }
+      #menuSection, #cartSection, #orderSection { padding: 100px 20px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ====== TOAST CONTAINER ====== -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- ====== LOGIN PAGE ====== -->
+<div id="loginPage">
+  <div class="login-container">
+    <div class="logo">LE RÊVE</div>
+    <div class="logo-sub">Fine Dining</div>
+    <form id="loginForm">
+      <label for="username">Username</label>
+      <input type="text" id="username" placeholder="Enter your username" autocomplete="off">
+      <label for="password">Password</label>
+      <input type="password" id="password" placeholder="Enter your password">
+      <div class="error" id="loginError">Invalid credentials. Please try again.</div>
+      <button type="submit">Sign In</button>
+    </form>
+    <div class="cred-hint">
+      <p>Demo Credentials</p>
+      <span>admin &nbsp;❘&nbsp; password123</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====== MAIN APP ====== -->
+<div id="mainApp">
+
+  <!-- HEADER -->
+  <header id="header">
+    <div class="brand" onclick="showPage('heroPage')">LE RÊVE</div>
+    <nav>
+      <a class="active" onclick="showPage('heroPage')">Home</a>
+      <a onclick="showPage('menuPage')">Menu</a>
+      <a onclick="showPage('cartPage')">Cart (<span id="cartCount">0</span>)</a>
+      <a onclick="showPage('orderPage')">Orders</a>
+    </nav>
+    <div class="user-section">
+      <span class="greeting">Welcome, <strong id="displayUser">Guest</strong></span>
+      <div class="avatar" id="avatarLetter">G</div>
+      <button class="logout-btn" onclick="logout()">Exit</button>
+    </div>
+  </header>
+
+  <!-- HOME PAGE -->
+  <div id="heroPage" class="page active">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">Est. 2024</div>
+        <h1>Where Every Meal<br>Is a <span class="gold-text">Masterpiece</span></h1>
+        <p class="hero-sub">An exquisite journey through flavor, tradition & artistry</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="showPage('menuPage')">Reserve a Table</button>
+          <button class="btn-secondary" onclick="showPage('menuPage')">Explore Menu</button>
+        </div>
+      </div>
+      <div class="hero-scroll">Scroll to explore</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-image">
+          <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=800&q=80" alt="Chef">
+          <div class="exp-badge">
+            <div class="num">25+</div>
+            <div class="lbl">Years of Culinary Excellence</div>
+          </div>
+        </div>
+        <div class="about-text">
+          <div class="subtitle">Our Story</div>
+          <h2>A Legacy of<br>Gastronomic Art</h2>
+          <p>At Le Rêve, we believe dining is more than sustenance — it's an experience. Our master chefs blend time-honored traditions with contemporary innovation, crafting each dish as a work of art.</p>
+          <p>Sourced from the finest local purveyors and global markets, every ingredient tells a story of quality and passion.</p>
+          <div class="about-signature">— Chef Antoine Laurent</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery">
+      <div class="section-title">
+        <div class="subtitle">Gallery</div>
+        <h2>A Visual Feast</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="gallery-grid">
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?w=600&q=80" alt="Dish"><div class="overlay"></div></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=600&q=80" alt="Dish"><div class="overlay"></div></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?w=600&q=80" alt="Dish"><div class="overlay"></div></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=600&q=80" alt="Dish"><div class="overlay"></div></div>
+        <div class="g-item"><img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=600&q=80" alt="Dish"><div class="overlay"></div></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials">
+      <div class="section-title">
+        <div class="subtitle">Testimonials</div>
+        <h2>What Our Guests Say</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"An extraordinary dining experience. The tasting menu was a journey through flavors I never knew existed. Impeccable service."</p>
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" alt="Guest">
+            <div>
+              <div class="name">James Mitchell</div>
+              <div class="title">Food Critic, The Gastronome</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"The ambiance, the presentation, the taste — everything was perfect. This is what fine dining should feel like. Will definitely return."</p>
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" alt="Guest">
+            <div>
+              <div class="name">Sophia Chen</div>
+              <div class="title">Michelin Guide Inspector</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Le Rêve has redefined what a restaurant can be. Every detail, from the plate to the palate, is meticulously crafted. Absolutely world-class."</p>
+          <div class="author">
+            <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Guest">
+            <div>
+              <div class="name">Marcus Williams</div>
+              <div class="title">Travel & Leisure Magazine</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-title">
+        <div class="subtitle">Get in Touch</div>
+        <h2>Contact Us</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Visit Our Restaurant</h3>
+          <p>We look forward to welcoming you to Le Rêve for an unforgettable dining experience.</p>
+          <div class="info-item"><span class="icon">📍</span> 47 Rue de la Gastronomie, New York, NY 10012</div>
+          <div class="info-item"><span class="icon">📞</span> +1 (212) 555-0189</div>
+          <div class="info-item"><span class="icon">✉️</span> reservations@lereve.com</div>
+          <div class="info-item"><span class="icon">🕐</span> Mon-Sat: 6PM - 11PM | Sun: 11AM - 9PM</div>
+        </div>
+        <div style="border-radius:16px;overflow:hidden;min-height:300px;background:rgba(255,255,255,.03);">
+          <img src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?w=600&q=80" alt="Restaurant interior" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="brand">LE RÊVE</div>
+      <p>© 2024 Le Rêve Fine Dining. All rights reserved. | Crafted with passion.</p>
+    </footer>
+  </div>
+
+  <!-- MENU PAGE -->
+  <div id="menuPage" class="page">
+    <section id="menuSection">
+      <div class="section-title">
+        <div class="subtitle">Curated Selection</div>
+        <h2>Our Signature Menu</h2>
+        <div class="divider"></div>
+        <p>Handcrafted dishes prepared with the finest ingredients</p>
+      </div>
+      <div class="menu-grid" id="menuGrid"></div>
+    </section>
+  </div>
+
+  <!-- CART PAGE -->
+  <div id="cartPage" class="page">
+    <section id="cartSection">
+      <div class="section-title">
+        <div class="subtitle">Your Selection</div>
+        <h2>Shopping Cart</h2>
+        <div class="divider"></div>
+      </div>
+      <div class="cart-container" id="cartContainer"></div>
+    </section>
+  </div>
+
+  <!-- ORDER PAGE -->
+  <div id="orderPage" class="page">
+    <section id="orderSection">
+      <div class="section-title">
+        <div class="subtitle">Order History</div>
+        <h2>Your Orders</h2>
+        <div class="divider"></div>
+      </div>
+      <div id="orderContainer"></div>
+    </section>
+  </div>
+
+</div>
+
+<script>
+  // ====== DATA ======
+  const CREDENTIALS = { username: 'admin', password: 'password123', name: 'Admin' };
+
+  const menuItems = [
+    { id: 1, name: 'Wagyu Beef Tartare', desc: 'Hand-chopped A5 Wagyu with quail egg, capers, and Dijon emulsion', price: 28.00, img: 'https://images.unsplash.com/photo-1558030006-450675393462?w=400&q=80', badge: 'Signature' },
+    { id: 2, name: 'Lobster Bisque', desc: 'Velvety bisque with armagnac, crème fraîche, and chive oil', price: 22.00, img: 'https://images.unsplash.com/photo-1594756202469-9ff9799b2e4e?w=400&q=80', badge: 'Chef\'s Pick' },
+    { id: 3, name: 'Pan-Seared Foie Gras', desc: 'Sautéed foie gras with fig compote and brioche toast', price: 34.00, img: 'https://images.unsplash.com/photo-1432139555190-58524dae6a55?w=400&q=80', badge: 'Premium' },
+    { id: 4, name: 'Truffle Risotto', desc: 'Carnaroli risotto with black truffle, parmesan, and aged balsamic', price: 26.00, img: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?w=400&q=80', badge: 'Vegetarian' },
+    { id: 5, name: 'Herb-Crusted Rack of Lamb', desc: 'New Zealand lamb with rosemary crust, ratatouille, and jus', price: 42.00, img: 'https://images.unsplash.com/photo-1514516345957-556ca7d90a29?w=400&q=80', badge: 'Special' },
+    { id: 6, name: 'Atlantic Salmon', desc: 'Pan-roasted salmon with beurre blanc, asparagus, and dill', price: 32.00, img: 'https://images.unsplash.com/photo-1467003909585-2f8a72700288?w=400&q=80', badge: '' },
+    { id: 7, name: 'Filet Mignon', desc: 'Prime 8oz filet with truffle butter, gratin dauphinois, and greens', price: 48.00, img: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80', badge: 'Bestseller' },
+    { id: 8, name: 'Wild Mushroom Pasta', desc: 'House-made pappardelle with wild mushrooms, thyme, and pecorino', price: 24.00, img: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=400&q=80', badge: 'Popular' },
+    { id: 9, name: 'Crème Brûlée', desc: 'Classic vanilla crème brûlée with caramelized sugar and berries', price: 14.00, img: 'https://images.unsplash.com/photo-1470324161839-ce2bb6fa6bc3?w=400&q=80', badge: 'Dessert' },
+    { id: 10, name: 'Chocolate Lava Cake', desc: 'Warm dark chocolate cake with vanilla ice cream and gold leaf', price: 18.00, img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=400&q=80', badge: 'Indulge' },
+    { id: 11, name: 'Octopus Carpaccio', desc: 'Thinly-sliced octopus with lemon, olive oil, and microgreens', price: 20.00, img: 'https://images.unsplash.com/photo-1534604973900-c43ab4c2e0ab?w=400&q=80', badge: 'Starter' },
+    { id: 12, name: 'Cheese Board', desc: 'Artisan cheeses with honeycomb, nuts, and seasonal fruits', price: 25.00, img: 'https://images.unsplash.com/photo-1452195100486-9cc805987862?w=400&q=80', badge: 'Share' },
+  ];
+
+  let cart = [];
+  let orders = [];
+  let currentUser = null;
+  let nextOrderId = 1001;
+
+  // ====== AUTH ======
+  document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    if (user === CREDENTIALS.username && pass === CREDENTIALS.password) {
+      currentUser = CREDENTIALS;
+      document.getElementById('loginPage').style.display = 'none';
+      document.getElementById('mainApp').style.display = 'block';
+      document.getElementById('displayUser').textContent = CREDENTIALS.name;
+      document.getElementById('avatarLetter').textContent = CREDENTIALS.name[0];
+      renderMenu();
+      updateCartUI();
+      showPage('heroPage');
+    } else {
+      document.getElementById('loginError').style.display = 'block';
+    }
+  });
+
+  function logout() {
+    if (!confirm('Are you sure you want to leave?')) return;
+    currentUser = null;
+    cart = [];
+    orders = [];
+    document.getElementById('loginPage').style.display = 'flex';
+    document.getElementById('mainApp').style.display = 'none';
+    document.getElementById('username').value = '';
+    document.getElementById('password').value = '';
+    document.getElementById('loginError').style.display = 'none';
+  }
+
+  // ====== NAVIGATION ======
+  function showPage(pageId) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById(pageId).classList.add('active');
+    document.querySelectorAll('header nav a').forEach(a => a.classList.remove('active'));
+    const map = { heroPage: 0, menuPage: 1, cartPage: 2, orderPage: 3 };
+    const el = document.querySelectorAll('header nav a')[map[pageId]];
+    if (el) el.classList.add('active');
+    if (pageId === 'orderPage') renderOrders();
+    if (pageId === 'cartPage') renderCart();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ====== MENU ======
+  function renderMenu() {
+    const grid = document.getElementById('menuGrid');
+    grid.innerHTML = menuItems.map(item => `
+      <div class="menu-card">
+        <img class="card-img" src="${item.img}" alt="${item.name}" loading="lazy">
+        <div class="card-body">
+          ${item.badge ? `<span class="card-badge">${item.badge}</span>` : ''}
+          <h3>${item.name}</h3>
+          <div class="desc">${item.desc}</div>
+          <div class="card-footer">
+            <span class="price">$${item.price.toFixed(2)}</span>
+            <button class="add-btn" onclick="addToCart(${item.id})">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  // ====== CART ======
+  function addToCart(itemId) {
+    const item = menuItems.find(i => i.id === itemId);
+    const existing = cart.find(c => c.id === itemId);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ ...item, qty: 1 });
+    }
+    updateCartUI();
+    showToast(`${item.name} added to your order`);
+  }
+
+  function updateCartUI() {
+    const count = cart.reduce((s, c) => s + c.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+  }
+
+  function changeQty(itemId, delta) {
+    const item = cart.find(c => c.id === itemId);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(c => c.id !== itemId);
+    }
+    updateCartUI();
+    renderCart();
+  }
+
+  function removeItem(itemId) {
+    cart = cart.filter(c => c.id !== itemId);
+    updateCartUI();
+    renderCart();
+    showToast('Item removed');
+  }
+
+  function renderCart() {
+    const container = document.getElementById('cartContainer');
+    if (cart.length === 0) {
+      container.innerHTML = `
+        <div class="cart-empty">
+          <div class="cart-icon">🍽️</div>
+          <p>Your cart is elegantly empty. Browse our curated menu to begin.</p>
+        </div>
+      `;
+      return;
+    }
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const tax = subtotal * 0.08875;
+    const total = subtotal + tax;
+
+    container.innerHTML = `
+      ${cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-info">
+            <h4>${item.name}</h4>
+            <div class="cart-item-price">$${item.price.toFixed(2)} per portion</div>
+          </div>
+          <div class="cart-item-qty">
+            <button onclick="changeQty(${item.id}, -1)">−</button>
+            <span>${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)">+</button>
+          </div>
+          <div class="cart-item-total">$${(item.price * item.qty).toFixed(2)}</div>
+          <div class="cart-remove" onclick="removeItem(${item.id})">✕</div>
+        </div>
+      `).join('')}
+      <div class="cart-summary">
+        <div class="row"><span>Subtotal</span><span>$${subtotal.toFixed(2)}</span></div>
+        <div class="row"><span>Tax (8.875%)</span><span>$${tax.toFixed(2)}</span></div>
+        <div class="row total"><span>Total</span><span>$${total.toFixed(2)}</span></div>
+        <button class="place-order-btn" onclick="placeOrder()">Confirm Order</button>
+      </div>
+    `;
+  }
+
+  // ====== ORDER ======
+  function placeOrder() {
+    if (cart.length === 0) return;
+    const subtotal = cart.reduce((s, c) => s + c.price * c.qty, 0);
+    const tax = subtotal * 0.08875;
+    const total = subtotal + tax;
+    const order = {
+      id: nextOrderId++,
+      items: JSON.parse(JSON.stringify(cart)),
+      subtotal: subtotal,
+      tax: tax,
+      total: total,
+      date: new Date().toLocaleString(),
+      status: 'Confirmed'
+    };
+    orders.push(order);
+    cart = [];
+    updateCartUI();
+    showToast('Order confirmed! Bon appétit.');
+    showPage('orderPage');
+  }
+
+  function renderOrders() {
+    const container = document.getElementById('orderContainer');
+    if (orders.length === 0) {
+      container.innerHTML = `
+        <div style="max-width:600px;margin:0 auto;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:24px;padding:80px 40px;text-align:center;">
+          <div style="font-size:64px;margin-bottom:20px;opacity:.3;">📋</div>
+          <p style="color:rgba(255,255,255,.35);font-size:16px;">No orders yet. Your first culinary journey awaits.</p>
+        </div>
+      `;
+      return;
+    }
+    container.innerHTML = orders.map(order => `
+      <div class="order-card">
+        <div class="invoice-header">
+          <div class="left">
+            <h2>Invoice</h2>
+            <div class="inv-num">#${order.id}</div>
+          </div>
+          <div class="right">
+            <div class="status">${order.status}</div>
+            <div class="date">${order.date}</div>
+          </div>
+        </div>
+        <table class="invoice-table">
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${order.items.map(item => `
+              <tr>
+                <td>${item.name}</td>
+                <td>${item.qty}</td>
+                <td>$${(item.price * item.qty).toFixed(2)}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+        <div class="invoice-totals">
+          <div class="row"><span>Subtotal</span><span>$${order.subtotal.toFixed(2)}</span></div>
+          <div class="row"><span>Tax (8.875%)</span><span>$${order.tax.toFixed(2)}</span></div>
+          <div class="row grand"><span>Grand Total</span><span>$${order.total.toFixed(2)}</span></div>
+        </div>
+        <div class="order-actions">
+          <button class="btn-new-order" onclick="showPage('menuPage')">New Order</button>
+        </div>
+      </div>
+    `).reverse().join('');
+  }
+
+  // ====== TOAST ======
+  function showToast(msg) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = msg;
+    container.appendChild(toast);
+    requestAnimationFrame(() => toast.classList.add('show'));
+    setTimeout(() => {
+      toast.classList.remove('show');
+      setTimeout(() => toast.remove(), 400);
+    }, 2800);
+  }
+
+  // ====== HEADER SCROLL EFFECT ======
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 50);
+  });
+</script>
+</body>
+</html>
